@@ -1,3 +1,17 @@
+## 100.15.0
+
+### Changed
+
+- Update Android SDK to 100.20.0
+- Update iOS SDK to 100.21.0
+
+### Fixed
+
+- iOS: errors raised by the plugin itself (no view controller to present from, SDK parameters that can't be parsed, media or analytics encoding failures) now reach onError with a type, uuid and message, as on Android. Previously they were dropped and onError was never called
+- Android: SDK parameters that can't be parsed are now reported through onError as InvalidSdkParameter, as on iOS, instead of failing the start call
+- An onError payload that can't be decoded now reaches onError as a GenericException instead of being dropped
+- On Android, `onComplete`, `onError` and `onUserExit` are no longer lost when the host activity is recreated while the SDK is on screen (for example after a configuration change the activity does not handle). The result is now delivered once an `EntrustIdv` instance listens again
+
 ## 100.14.0
 
 ### Added
